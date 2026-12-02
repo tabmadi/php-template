@@ -71,16 +71,17 @@ nix develop
 just setup
 ```
 
-1. Set your package name and description in `composer.json`. If you change the `App` namespace, update the Composer mapping and the PHP files together.
-2. Run `composer update --lock` and `just deps-sync` after the manifest change. Keep the lock and vendor hash in the same commit.
-3. Replace the sample command and tests with your code. Update the Mago source paths if your layout changes.
-4. Rewrite this README for your project. Update the contacts in `.github/SECURITY.md` and the copyright line in `LICENSE`.
-5. Remove the setup line from `AGENTS.md`.
-6. Set GitHub to squash merge with the pull request title and an empty message body. Add the `RENOVATE_TOKEN` repository secret for dependency updates.
+1. Pin the template version of the copy with the command that `nix flake new` printed: `just template-pin <commit>`. ADR-0102 describes how a later template version reaches the project.
+2. Set your package name and description in `composer.json`. If you change the `App` namespace, update the Composer mapping and the PHP files together.
+3. Run `composer update --lock` and `just deps-sync` after the manifest change. Keep the lock and vendor hash in the same commit.
+4. Replace the sample command and tests with your code. Update the Mago source paths if your layout changes.
+5. Rewrite this README for your project. Update the contacts in `.github/SECURITY.md` and the copyright line in `LICENSE`.
+6. Remove the setup line from `AGENTS.md`.
+7. Set GitHub to squash merge with the pull request title and an empty message body. Add the `RENOVATE_TOKEN` repository secret for dependency updates.
 
 ### With the GitHub template button
 
-Clone the new repository and run `nix develop`. Run `just init` to remove the template scope and the setup line from `AGENTS.md`.
+Clone the new repository and run `nix develop`. Run `just init` to pin the template commit that the copy came from, and to remove the template scope and the setup line from `AGENTS.md`.
 
 Follow the project steps above and skip the step on `AGENTS.md`. Give the initial commit a Conventional Commits title when you set up the new repository.
 
