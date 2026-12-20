@@ -14,6 +14,10 @@ mago := "mago --config .config/mago.toml"
 setup: in-shell
     composer install --no-interaction --prefer-dist
 
+# Fetch every tool of the dev shell now, before work offline. Otherwise each one is fetched on its first use
+tools-fetch: in-shell
+    tabkit-tools fetch
+
 # Run the greeting command
 [positional-arguments]
 run *args: in-shell
