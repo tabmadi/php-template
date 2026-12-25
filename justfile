@@ -10,9 +10,9 @@ default:
 
 mago := "mago --config .config/mago.toml"
 
-# Install the dependencies from composer.lock
-setup: in-shell
-    composer install --no-interaction --prefer-dist
+# Build the dev shell, install the dependencies from composer.lock, and install the git hooks
+setup:
+    nix develop --command composer install --no-interaction --prefer-dist
 
 # Fetch every tool of the dev shell now, before work offline. Otherwise each one is fetched on its first use
 tools-fetch: in-shell
@@ -74,7 +74,7 @@ test: in-shell
 # The fast gate: run it before you finish a change
 check: lint test
 
-# Run exactly what CI runs: every check of flake.nix, in the Nix sandbox
+# Run every check of flake.nix in the Nix sandbox, as CI does
 ci:
     nix flake check --print-build-logs --max-jobs auto
 

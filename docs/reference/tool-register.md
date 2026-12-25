@@ -8,7 +8,7 @@ The tier is the exit cost: **1** is months, and it can touch user data. **2** is
 
 | Tool | Concern | Owning ADR | Licence | Governance | Runner-up | Recorded against |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nix | the environment, the checks, and the packages | [0100](../adr/0100-toolchain.md) | LGPL-2.1 | NixOS Foundation | none | mise, asdf, Dev Containers, devbox, Flox, devenv, pixi, Guix |
+| Nix | the environment, the checks, and the packages | [0100](../adr/0100-toolchain.md) | LGPL-2.1 | NixOS Foundation | devenv | mise, asdf, Dev Containers, devbox, Flox, devenv, pixi, Guix |
 | PHP | the language | [0110](../adr/0110-php.md) | PHP-3.01 | The PHP Group | none | any other language |
 
 ## Tier 2: substitutable
@@ -34,6 +34,7 @@ The tier is the exit cost: **1** is months, and it can touch user data. **2** is
 | nixfmt | Nix formatting | none, it is the official formatter of Nix |
 | actionlint | the workflow lint | zizmor |
 | Zed | the supported editor | VS Code, a JetBrains IDE, Neovim, Helix |
+| nixd | the Nix language server that `.zed/settings.json` selects | nil |
 | Mago | the formatter, the linter, and the type checker | Pint, PHPStan, PHP CS Fixer, Psalm, PHP_CodeSniffer |
 | PHPUnit | the test runner | native PHP assertions, Pest, Codeception |
 | Phpactor | the editor server | Intelephense |

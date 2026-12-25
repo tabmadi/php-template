@@ -51,7 +51,7 @@ Install the PHP extension in [Zed](https://zed.dev/). Install [direnv](https://d
 | `bin/greet.php` | The command entry point |
 | `src/` | PHP classes that Composer loads |
 | `tests/` | PHPUnit tests |
-| `composer.json`, `composer.lock` | The project manifest and exact PHP package versions |
+| `composer.json`, `composer.lock` | The project manifest and the pinned PHP package versions |
 | `.config/mago.toml` | PHP source paths and checks |
 | `flake.nix`, `flake.lock` | The dev shell, hooks, checks, and pinned inputs |
 | `nix/composer-vendor-hash` | The hash of the locked dependencies that Nix fetches |
